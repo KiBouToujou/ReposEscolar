@@ -1,0 +1,312 @@
+/* =========================
+   Compensa el sidebar en desktop
+   ========================= */
+.main-content-alumnos {
+  margin-left: 220px;
+  transition: margin-left 0.3s;
+}
+
+@media (max-width: 991px) {
+  .main-content-alumnos {
+    margin-left: 0;
+  }
+}
+
+.wrapper {
+  height: auto;
+}
+
+/* =========================
+   Encabezados
+   ========================= */
+.header-home,
+.header-home-alumnos {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+}
+
+/* =========================
+   Cuerpo del layout
+   ========================= */
+.body-alumnos {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* =========================
+   Contenedores principales
+   ========================= */
+.container {
+  max-width: 90vw;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.table-scroll-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  min-height: 1px;
+  margin: 0 auto;
+  background: var(--table-bg, #fff);
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Estilo general de la tabla */
+table {
+  min-width: 1200px;
+  width: 100%;
+  padding-bottom: 1.5rem;
+}
+
+::ng-deep .mat-mdc-table {
+  table-layout: fixed !important;
+}
+
+/* =========================
+   Cabeceras y celdas
+   ========================= */
+.mat-mdc-header-cell {
+  border-bottom-color: #231F20;
+  font-family: Nexa-Bold !important;
+  font-size: 18px;
+  text-align: left;
+  color: #231F20 !important;
+}
+
+.mat-mdc-cell {
+  text-align: left;
+  font-family: Nexa !important;
+  font-size: 15px !important;
+  color: #231F20 !important;
+}
+
+/* =========================
+   Acciones (editar y eliminar)
+   ========================= */
+.td-editar {
+  color: #0092B8 !important;
+  cursor: pointer !important;
+  font-size: 20px !important;
+  text-align: center;
+}
+.td-editar:hover {
+  color: #006179 !important;
+  font-size: 25px !important;
+}
+
+.td-eliminar {
+  color: #E84150 !important;
+  cursor: pointer !important;
+  font-size: 20px !important;
+  text-align: center;
+}
+.td-eliminar:hover {
+  color: #c71a28 !important;
+  font-size: 25px !important;
+}
+
+/* =========================
+   Alertas y títulos
+   ========================= */
+.alert .title-table {
+  text-align: center;
+  margin: 0 auto;
+}
+
+.alert-warning {
+  font-family: Nexa;
+  font-size: 16px;
+  color: #231F20;
+  text-align: center;
+  background: #FFF3CD;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+  width: 100%;
+  padding: 1rem 1.5rem;
+  margin-bottom: 2rem;
+}
+
+/* Títulos generales */
+.title-perfil,
+.title-table {
+  display: block;
+  line-height: 1.1;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  letter-spacing: 0;
+  text-transform: capitalize;
+  font-family: Nexa-Bold;
+  color: #231F20;
+}
+
+/* Saludo */
+.title-perfil {
+  margin-left: 3rem;
+  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2.25rem);
+}
+
+/* Título de la tabla */
+.title-table {
+  margin-left: 3rem;
+  font-size: clamp(1.125rem, 0.95rem + 0.9vw, 1.875rem);
+  text-align: center;
+}
+
+/* =========================
+   Hotfix 635–660 px
+   ========================= */
+@media (min-width: 635px) and (max-width: 660px) {
+  .title-perfil {
+    font-size: clamp(1.25rem, 0.9rem + 1vw, 1.9rem);
+  }
+  .title-table {
+    font-size: clamp(1.05rem, 0.85rem + 0.7vw, 1.6rem);
+  }
+}
+
+/* =========================
+   Tablet 576–699 px
+   ========================= */
+@media (min-width: 576px) and (max-width: 699px) {
+  .row.mt-5.mb-5 > .col-12 br { display: none; }
+
+  .title-perfil,
+  .title-table {
+    text-align: left;
+    margin-left: 1.5rem;
+  }
+
+  .title-perfil:first-of-type {
+    margin-bottom: 0.4rem;
+  }
+
+  .title-perfil:last-of-type {
+    margin-top: 0.25rem;
+  }
+
+  .alert .title-table {
+    margin-left: 0;
+  }
+}
+
+/* =========================
+   Bisagra 700–740 px
+   ========================= */
+@media (min-width: 700px) and (max-width: 740px) {
+  .row.mt-5.mb-5 > .col-12 br { display: none; }
+
+  .title-perfil,
+  .title-table {
+    text-align: left;
+    margin-left: 3rem;
+  }
+}
+
+/* =========================
+   Desktop ≥741 px
+   ========================= */
+@media (min-width: 741px) {
+  .title-perfil,
+  .title-table {
+    text-align: left;
+    margin-left: 3rem;
+  }
+}
+
+/* =========================
+   Mobile ≤575 px
+   ========================= */
+@media (max-width: 575px) {
+  .row.mt-5.mb-5 > .col-12 br { display: none; }
+
+  .title-perfil,
+  .title-table {
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .title-perfil:first-of-type {
+    font-size: clamp(1.35rem, 1.1rem + 1.6vw, 2rem);
+    margin-bottom: 0.35rem;
+  }
+
+  .title-perfil:last-of-type {
+    font-size: clamp(1.4rem, 1.15rem + 1.7vw, 2.1rem);
+    margin-top: 0.25rem;
+  }
+
+  .mat-mdc-header-cell { font-size: 16px; }
+  .mat-mdc-cell { font-size: 14px !important; }
+}
+
+/* =========================
+   Tablet 805–992 px
+   ========================= */
+@media (max-width: 992px) and (min-width: 805px) {
+  .container {
+    max-width: 95vw;
+    width: 130%;
+    margin: 0 auto;
+  }
+  .table {
+    min-width: 700px;
+    width: 100%;
+  }
+}
+
+
+/* ============================================
+   EVITAR QUE ANGULAR MATERIAL CORTE LOS DATOS
+   ============================================ */
+
+/* Quita el ellipsis (...) en TODAS las celdas y headers */
+.mat-table td,
+.mat-table th,
+td.mat-cell,
+th.mat-header-cell {
+  white-space: normal !important;   /* Permite salto de línea */
+  overflow: visible !important;     /* Muestra todo el texto */
+  text-overflow: unset !important;  /* Quita los "..." */
+  word-break: break-word !important; /* Evita que el texto largo rompa layout */
+}
+
+/* Mejora visual de las celdas */
+td.mat-cell, th.mat-header-cell {
+  padding: 10px 14px;
+  line-height: 1.3;
+  vertical-align: top;
+}
+
+/* ============================================
+   SCROLL HORIZONTAL PARA TABLAS GRANDES
+   ============================================ */
+.table-scroll-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  padding-bottom: 10px;
+}
+
+/* Scroll más limpio */
+.table-scroll-wrapper::-webkit-scrollbar {
+  height: 8px;
+}
+
+.table-scroll-wrapper::-webkit-scrollbar-thumb {
+  background: #b3b3b3;
+  border-radius: 4px;
+}
+
+.table-scroll-wrapper::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}

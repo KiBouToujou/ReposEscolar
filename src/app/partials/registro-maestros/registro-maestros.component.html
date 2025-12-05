@@ -7,10 +7,12 @@
         </div>
       </div>
 
-      <!-- ID del trabajador -->
+      <div *ngIf="errorMessage" class="alert alert-danger mt-2">{{ errorMessage }}</div>
+
+      <!-- ID del trabajador (siempre visible, deshabilitado en edición) -->
       <mat-form-field class="mat-input" appearance="outline">
         <mat-label>ID del trabajador</mat-label>
-        <input matInput [(ngModel)]="maestro.id_trabajador" placeholder="Escribe el ID">
+        <input matInput [(ngModel)]="maestro.id_trabajador" placeholder="Escribe el ID" [disabled]="editar">
       </mat-form-field>
       <div *ngIf="errors.id_trabajador" class="invalid-feedback">{{errors.id_trabajador}}</div>
 
@@ -28,37 +30,37 @@
       </mat-form-field>
       <div *ngIf="errors.last_name" class="invalid-feedback">{{errors.last_name}}</div>
 
-      <!-- Correo -->
+      <!-- Correo (deshabilitado en edición) -->
       <mat-form-field class="mat-input" appearance="outline">
         <mat-label>Correo electrónico</mat-label>
-        <input matInput [(ngModel)]="maestro.email" placeholder="Escribe correo electrónico">
+        <input matInput [(ngModel)]="maestro.email" placeholder="Escribe correo electrónico" [disabled]="editar">
       </mat-form-field>
       <div *ngIf="errors.email" class="invalid-feedback">{{errors.email}}</div>
 
-      <!-- Contraseña -->
-      <mat-form-field class="mat-input" appearance="outline">
+      <!-- Contraseña (solo en registro) -->
+      <mat-form-field class="mat-input" appearance="outline" *ngIf="!editar">
         <mat-label>Contraseña</mat-label>
         <input matInput [(ngModel)]="maestro.password" [type]="inputType_1" placeholder="Escribe contraseña">
         <mat-icon matSuffix (click)="showPassword()">{{hide_1 ? 'visibility_off':'visibility'}}</mat-icon>
       </mat-form-field>
-      <div *ngIf="errors.password" class="invalid-feedback">{{errors.password}}</div>
+      <div *ngIf="errors.password && !editar" class="invalid-feedback">{{errors.password}}</div>
 
-      <!-- Confirmar contraseña -->
-      <mat-form-field class="mat-input" appearance="outline">
+      <!-- Confirmar contraseña (solo en registro) -->
+      <mat-form-field class="mat-input" appearance="outline" *ngIf="!editar">
         <mat-label>Confirmar contraseña</mat-label>
         <input matInput [(ngModel)]="maestro.confirmar_password" [type]="inputType_2" placeholder="Confirmar contraseña">
         <mat-icon matSuffix (click)="showPwdPassword()">{{hide_2 ? 'visibility_off':'visibility'}}</mat-icon>
       </mat-form-field>
-      <div *ngIf="errors.confirmar_password" class="invalid-feedback">{{errors.confirmar_password}}</div>
+      <div *ngIf="errors.confirmar_password && !editar" class="invalid-feedback">{{errors.confirmar_password}}</div>
 
-      <!-- Fecha de nacimiento -->
-      <mat-form-field class="mat-input" appearance="outline">
+      <!-- Fecha de nacimiento (solo en registro) -->
+      <mat-form-field class="mat-input" appearance="outline" *ngIf="!editar">
         <mat-label>Fecha de nacimiento</mat-label>
         <input matInput [matDatepicker]="picker" [(ngModel)]="maestro.fecha_nacimiento" placeholder="Selecciona fecha">
         <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
         <mat-datepicker #picker></mat-datepicker>
       </mat-form-field>
-      <div *ngIf="errors.fecha_nacimiento" class="invalid-feedback">{{errors.fecha_nacimiento}}</div>
+      <div *ngIf="errors.fecha_nacimiento && !editar" class="invalid-feedback">{{errors.fecha_nacimiento}}</div>
 
       <!-- Teléfono -->
       <mat-form-field class="mat-input" appearance="outline">
@@ -82,18 +84,33 @@
       </mat-form-field>
       <div *ngIf="errors.cubiculo" class="invalid-feedback">{{errors.cubiculo}}</div>
 
-      <!-- Área de investigación / Materias -->
+      <!-- Área de investigación -->
+      <mat-form-field class="mat-input" appearance="outline">
+        <mat-label>Área de investigación</mat-label>
+        <mat-select [(ngModel)]="maestro.area_investigacion" placeholder="Selecciona un área">
+          <mat-option *ngFor="let area of areasInvestigacion" [value]="area">
+            {{ area }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <div *ngIf="errors.area_investigacion" class="invalid-feedback">
+        {{ errors.area_investigacion }}
+      </div>
+
+      <!-- Materias -->
       <div class="mat-checkbox-group">
         <label class="title-user">Selecciona las materias a impartir</label>
         <mat-checkbox *ngFor="let materia of materias" [(ngModel)]="materia.selected">
           {{materia.nombre}}
         </mat-checkbox>
       </div>
+      <div *ngIf="errors.materias_json" class="invalid-feedback">{{errors.materias_json}}</div>
 
-      <!-- Botones -->
+      <!-- Botones dinámicos -->
       <div class="section-buttons">
         <button class="btn btn-danger" (click)="regresar()">Cancelar</button>
-        <button class="btn btn-primary" (click)="registrar()">Registrar</button>
+        <button *ngIf="!editar" class="btn btn-primary" (click)="registrar()">Registrar</button>
+        <button *ngIf="editar" class="btn btn-primary" (click)="actualizar()">Actualizar</button>
       </div>
     </div>
   </div>

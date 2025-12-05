@@ -1,0 +1,132 @@
+<div class="wrapper">
+  <div class="section-registro">
+    <div class="body-registro">
+
+      <!-- Título -->
+      <div class="row mt-3 mb-3">
+        <div class="form-group col-12">
+          <label class="title-user">Ingresa los datos de la materia</label>
+        </div>
+      </div>
+
+      <!-- NRC -->
+      <mat-form-field class="mat-input" appearance="outline">
+        <mat-label>NRC</mat-label>
+        <input matInput [(ngModel)]="materia.nrc"
+               mask="00000"
+               name="nrc"
+               placeholder="Escribe NRC de la materia">
+      </mat-form-field>
+      <div *ngIf="errors.nrc" class="invalid-feedback">{{ errors.nrc }}</div>
+
+      <!-- Nombre -->
+      <mat-form-field class="mat-input" appearance="outline">
+        <mat-label>Nombre de la materia</mat-label>
+        <input matInput [(ngModel)]="materia.nombre"
+               placeholder="Escribe el nombre de la materia">
+      </mat-form-field>
+      <div *ngIf="errors.nombre" class="invalid-feedback">{{ errors.nombre }}</div>
+
+      <!-- Sección -->
+      <mat-form-field class="mat-input" appearance="outline">
+        <mat-label>Sección</mat-label>
+        <input matInput [(ngModel)]="materia.seccion"
+               mask="000"
+               name="seccion"
+               placeholder="Escribe la sección">
+      </mat-form-field>
+      <div *ngIf="errors.seccion" class="invalid-feedback">{{ errors.seccion }}</div>
+
+      <!-- Días -->
+      <div class="select-materias">
+        <div class="row mt-3 mb-3">
+          <div class="form-group col-12">
+            <label class="title-materias">Selecciona los días de la materia</label>
+          </div>
+        </div>
+
+        <div class="checkbox-group" *ngFor="let dia of dias">
+          <mat-checkbox class="checkbox-item opc-sc"
+                        name="dias"
+                        (change)="checkboxDiaChange($event)"
+                        [value]="dia"
+                        [checked]="revisarDiaSeleccion(dia)">
+            <div class="d-checkbox-nombre">{{ dia }}</div>
+          </mat-checkbox>
+        </div>
+        <div *ngIf="errors.dias_json" class="invalid-feedback">{{ errors.dias_json }}</div>
+      </div>
+
+      <!-- Hora inicio -->
+      <mat-form-field class="mat-input" appearance="outline">
+        <mat-label>Hora de inicio</mat-label>
+        <input matInput
+               [ngxMatTimepicker]="timeInicioPicker"
+               [(ngModel)]="materia.hora_inicio"
+               name="hora_inicio"
+               readonly>
+        <ngx-mat-timepicker #timeInicioPicker></ngx-mat-timepicker>
+      </mat-form-field>
+
+      <!-- Hora fin -->
+      <mat-form-field class="mat-input" appearance="outline">
+        <mat-label>Hora de fin</mat-label>
+        <input matInput
+               [ngxMatTimepicker]="timeFinPicker"
+               [(ngModel)]="materia.hora_fin"
+               name="hora_fin"
+               readonly>
+        <ngx-mat-timepicker #timeFinPicker></ngx-mat-timepicker>
+      </mat-form-field>
+      <div *ngIf="errors.horario" class="invalid-feedback">{{ errors.horario }}</div>
+
+      <!-- Salón -->
+      <mat-form-field class="mat-input" appearance="outline">
+        <mat-label>Salón</mat-label>
+        <input matInput [(ngModel)]="materia.salon"
+               name="salon"
+               placeholder="Escribe el salón de la materia">
+      </mat-form-field>
+      <div *ngIf="errors.salon" class="invalid-feedback">{{ errors.salon }}</div>
+
+      <!-- Programa educativo -->
+      <mat-form-field class="mat-input" appearance="outline">
+        <mat-label>Programa educativo</mat-label>
+        <mat-select [(ngModel)]="materia.programa_educativo" name="programa_educativo">
+          <mat-option *ngFor="let programa of programas" [value]="programa.value">
+            {{ programa.viewValue }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <div *ngIf="errors.programa_educativo" class="invalid-feedback">{{ errors.programa_educativo }}</div>
+
+      <!-- Profesor asignado -->
+      <mat-form-field appearance="outline">
+        <mat-label>Profesor asignado</mat-label>
+        <mat-select [(ngModel)]="materia.profesor_asignado" name="profesor_asignado">
+          <mat-option *ngFor="let m of asignados" [value]="m.id">
+            {{ m.user.first_name }} {{ m.user.last_name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Créditos -->
+      <mat-form-field class="mat-input" appearance="outline">
+        <mat-label>Créditos</mat-label>
+        <input matInput [(ngModel)]="materia.creditos"
+               mask="00"
+               name="creditos"
+               placeholder="Introduce los créditos">
+      </mat-form-field>
+      <div *ngIf="errors.creditos" class="invalid-feedback">{{ errors.creditos }}</div>
+
+      <!-- Botones -->
+      <div class="section-buttons">
+        <button class="btn btn-danger" (click)="regresar()">Cancelar</button>
+        <button *ngIf="!editar" class="btn btn-primary" type="submit" (click)="registrar()">Registrar</button>
+        <button *ngIf="editar" class="btn btn-primary" type="submit" (click)="actualizar()">Actualizar</button>
+      </div>
+
+    </div>
+  </div>
+</div>
