@@ -43,7 +43,18 @@
           },
           "configurations": {
             "production": {
-              "budgets": [],
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "6mb",
+                  "maximumError": "12mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "6mb",
+                  "maximumError": "12mb"
+                }
+              ],
               "outputHashing": "all"
             },
             "development": {
